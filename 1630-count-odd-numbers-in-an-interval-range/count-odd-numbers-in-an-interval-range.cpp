@@ -2,11 +2,10 @@ class Solution {
 public:
     int countOdds(int low, int high) {
         
-        if( (low % 2 != 0) || (high % 2 != 0) ){
+        int odd_Till_High = (high + 1) / 2;
 
-            return ( (high - low) / 2) + 1;
-        }
+        int odd_Till_Low = (low) / 2;
 
-        return (high - low) / 2;
+        return odd_Till_High - odd_Till_Low;
     }
 };
