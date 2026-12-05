@@ -1,31 +1,24 @@
 class Solution {
 public:
     string resultingString(string s) {
-        
-        stack<char> st;
 
-        for(char &ch : s){
+        string ans; // used string as stack!
 
-            if(!st.empty()){
+        for (char& ch : s) {
 
-                if(abs(st.top() - ch) == 1 || abs(st.top() - ch) == 25){
+            if (!ans.empty()) {
 
-                    st.pop();
+                if (abs(ans.back() - ch) == 1 || abs(ans.back() - ch) == 25) {
+
+                    ans.pop_back();
+
                     continue;
                 }
             }
-            st.push(ch);
-        }
-        string ans;
 
-        while(!st.empty()){
-
-            ans.push_back(st.top());
-            st.pop();
+            ans.push_back(ch);
         }
 
-        reverse(ans.begin(), ans.end());
-        
         return ans;
     }
 };
