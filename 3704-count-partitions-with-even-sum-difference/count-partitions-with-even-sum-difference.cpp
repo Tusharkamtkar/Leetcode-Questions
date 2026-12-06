@@ -4,26 +4,12 @@ public:
         
         int n = nums.size();
 
-        int count = 0;
+        int sum = accumulate(nums.begin(), nums.end(), 0);
 
-        int sum = 0;
+        if(sum % 2 == 0){
 
-        for(int i = 0; i < n; i++){
-
-            sum += nums[i];
+            return n-1;
         }
-
-        int leftSum = 0;
-
-        for(int i = 0; i < n-1; i++){
-            leftSum = nums[i];
-
-            int rightSum = sum - leftSum;
-
-            if((leftSum - rightSum) % 2 == 0){
-                count++;
-            }
-        }
-        return count;
+        return 0;
     }
 };
