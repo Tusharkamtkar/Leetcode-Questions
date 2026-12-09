@@ -7,10 +7,12 @@ public:
         vector<int> ans;
 
         for(int i = 0; i < nums2.size(); i++){
+            
+            auto it = st.find(nums2[i]);
 
-            if(st.count(nums2[i])){
+            if(it != st.end()){
                 ans.push_back(nums2[i]);
-                st.erase(nums2[i]);
+                st.erase(it);
             }
         }
 
