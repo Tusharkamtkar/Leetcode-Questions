@@ -4,22 +4,23 @@ public:
         
         int n = nums.size();
 
+        unordered_map<int, vector<int>> mpp;
+
         int mini = INT_MAX;
 
-        for(int i = 0; i < n; i++){
+        for(int k = 0; k < n; k++){
 
-            for(int j = i+1; j < n; j++){
+            mpp[nums[k]].push_back(k);
 
-                if(nums[i] == nums[j]){
+            if(mpp[nums[k]].size() >= 3){
 
-                    for(int k = j+1; k < n; k++){
+                vector<int> &vec = mpp[nums[k]];
 
-                        if(nums[j] == nums[k]){  // gereralize the formula as we know i < j < k always
+                int size = vec.size();
 
-                            mini = min(mini, 2*(k-i));
-                        }
-                    }
-                }
+                int i = vec[size-3]; // [...., i,j,k]
+
+                mini = min(mini, 2*(k-i));
             }
         }
         return mini == INT_MAX ? -1 : mini;
