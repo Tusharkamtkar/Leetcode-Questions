@@ -20,9 +20,9 @@ public:
 
                 int i = vec[size-3]; // [...., i,j,k]
 
-                mini = min(mini, 2*(k-i));
+                mini = min(mini, (k-i));
             }
         }
-        return mini == INT_MAX ? -1 : mini;
+        return mini == INT_MAX ? -1 : 2*mini;
     }
 };
