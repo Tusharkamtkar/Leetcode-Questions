@@ -14,9 +14,9 @@ public:
 
                     for(int k = j+1; k < n; k++){
 
-                        if(nums[j] == nums[k]){
+                        if(nums[j] == nums[k]){  // gereralize the formula as we know i < j < k always
 
-                            mini = min(mini, (abs(i-j) + abs(j-k) + abs(k-i)));
+                            mini = min(mini, 2*(k-i));
                         }
                     }
                 }
