@@ -9,31 +9,33 @@ public:
         for(int i = 0; i < n; i++){
 
             int loser = matches[i][1];
+
             mpp[loser]++;
         }
 
-        vector<int> notLost;
-        vector<int> lostOnce;
+        vector<int> neverLost;
+        vector<int> losstOnce;
 
         for(int i = 0; i < n; i++){
 
-            int winner = matches[i][0];
-            int loser  = matches[i][1];
+            int winner = matches[i][0]; // winner 
+            int loser  = matches[i][1]; // loser
 
-            if(mpp.find(winner) == mpp.end()){ // not in lost array
+            if(mpp.find(winner) == mpp.end()){ // not able to find winner as loser
 
-                notLost.push_back(winner);
-                mpp[winner] =  2; // so that not be added agiain
+                neverLost.push_back(winner);
+
+                mpp[winner] = 2; // controlling duplicacy
             }
 
             if(mpp[loser] == 1){
-                lostOnce.push_back(loser); // losses only once
+                losstOnce.push_back(loser);
             }
         }
 
-        sort(notLost.begin(), notLost.end());
-        sort(lostOnce.begin(), lostOnce.end());
+        sort(neverLost.begin(), neverLost.end());
+        sort(losstOnce.begin(), losstOnce.end());
 
-        return {notLost, lostOnce};
+        return {neverLost, losstOnce};
     }
 };
