@@ -12,12 +12,7 @@ public:
 
                 char ch = ans[i];
 
-                if(ch == 'z'){
-                    ch = 'a';
-                }
-                else{
-                    ch = ans[i]+1;
-                }
+                ch = (ch == 'z') ? 'a' : ans[i]+1;
 
                 ans.push_back(ch);
             }
