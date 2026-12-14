@@ -2,22 +2,18 @@ class Solution {
 public:
     int findLucky(vector<int>& arr) {
 
-        int n = arr.size();
-
-        unordered_map<int, int> mpp;
+        vector<int> freq(501, 0);
 
         for (auto& x : arr) {
-            mpp[x]++;
+            freq[x]++;
         }
 
-        int lucky = -1;
+        for (int i = 500; i > 0; i--) {
 
-        for (int i = 0; i < n; i++) {
-
-            if (mpp[arr[i]] == arr[i]) {
-                lucky = max(lucky, arr[i]);
+            if (i == freq[i]) {
+                return i;
             }
         }
-        return lucky;
+        return -1;
     }
 };
