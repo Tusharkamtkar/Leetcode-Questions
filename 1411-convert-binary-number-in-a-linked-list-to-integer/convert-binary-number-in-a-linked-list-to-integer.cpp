@@ -16,7 +16,7 @@ public:
 
         while(head != NULL){
 
-            result = result * 2 + head->val;
+            result = (result << 1) | (head->val);
 
             head = head->next;
         }
