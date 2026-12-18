@@ -6,24 +6,26 @@ public:
 
         int i = 0;
 
-        while(i+1 < n && nums[i] < nums[i+1]){ // increasing
+        while(i+1 < n && nums[i] < nums[i+1]){
             i++;
-        }
-        if(i == 0 || i == n-1){ // increasing continusly till end
-            return false;
         }
 
-        while(i+1 < n && nums[i] > nums[i+1]){ // decreasing
+        int j = i;
+
+        while(i+1 < n && nums[i] > nums[i+1]){
             i++;
-        }
-        if(i == n-1){ // decreasing is till last 
-            return false;
         }
 
-        while(i+1 < n && nums[i] < nums[i+1]){ // again increasing
+        int k = i;
+
+        while(i+1 < n && nums[i] < nums[i+1]){
             i++;
         }
-        if(i == n-1){
+
+        if(j > 0 &&
+           k > j &&
+           i > k && 
+           i == n-1){
             return true;
         }
         return false;
