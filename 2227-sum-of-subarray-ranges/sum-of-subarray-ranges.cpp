@@ -6,12 +6,12 @@ public:
 
         long long sum = 0;
 
-        for(int i = 0; i < n ; i++){
+        for(int i = 0;  i < n; i++){
 
             int largest  = nums[i];
             int smallest = nums[i];
 
-            for(int j = i+1; j < n; j++){ // coz single el. never have larger nd smaller
+            for(int j = i+1; j < n; j++){
 
                 largest  = max(largest, nums[j]);
                 smallest = min(smallest, nums[j]);
